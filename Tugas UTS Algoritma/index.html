@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Manajemen Nilai - SMA Negeri 1 TAMBELANG</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts (Inter & Poppins) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .font-poppins {
+            font-family: 'Poppins', sans-serif;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-[#f8fafc] text-slate-800 min-h-screen flex flex-col antialiased">
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-gradient-to-r from-blue-900 via-indigo-900 to-slate-900 text-white shadow-xl sticky top-0 z-50">
+        <div class="container mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center space-x-4">
+                <div class="bg-white/10 p-2.5 rounded-2xl backdrop-blur-md border border-white/20 shadow-inner flex items-center justify-center">
+                    <span class="text-3xl">🏫</span>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-bold font-poppins tracking-wide leading-none">SMA NEGERI 1 TAMBELANG</h1>
+                    <p class="text-xs text-blue-200 mt-1 font-medium tracking-wider">PORTAL AKADEMIK & DATA SAINS</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-3">
+                <span class="hidden md:inline-flex bg-blue-500/20 text-blue-300 text-xs px-3 py-1.5 rounded-full font-medium border border-blue-500/30">
+                    <i class="fa-solid fa-code-branch mr-1.5"></i> DATA SISWA
+                </span>
+                <span class="bg-emerald-500/20 text-emerald-300 text-xs px-3 py-1.5 rounded-full font-medium border border-emerald-500/30 flex items-center">
+                    <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse mr-2"></span>
+                    Sistem Aktif
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 sm:px-6 py-8 flex-grow max-w-7xl">
+        <!-- Hero Section -->
+        <div class="relative overflow-hidden bg-gradient-to-br from-blue-800 to-indigo-900 text-white rounded-3xl shadow-xl p-6 sm:p-8 mb-8">
+            <div class="absolute -right-10 -bottom-10 text-white/5 text-[15rem] font-bold select-none pointer-events-none">
+                30
+            </div>
+            <div class="relative z-10 max-w-3xl">
+                <span class="bg-amber-400 text-slate-900 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider font-poppins">TUGAS BESAR ALGORITMA</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold font-poppins mt-3 leading-tight">Pengolahan Nilai 30 Siswa Secara Terstruktur</h2>
+                <p class="text-blue-100 mt-2 text-sm sm:text-base leading-relaxed">
+                    Sistem interaktif berbasis web untuk mendemonstrasikan efisiensi struktur data <b>Array</b> dalam menyimpan, menghitung rata-rata, serta melakukan pencarian linear untuk nilai tertinggi dan terendah secara presisi.
+                </p>
+                <div class="mt-6 flex flex-wrap gap-3">
+                    <button onclick="generateDataSiswa()" class="bg-white hover:bg-amber-400 hover:text-slate-900 text-blue-900 font-bold px-6 py-3 rounded-xl transition duration-300 shadow-md flex items-center gap-2 transform active:scale-95">
+                        <i class="fa-solid fa-arrows-rotate animate-spin-slow"></i> Ambil & Olah Data (30 Siswa)
+                    </button>
+                    <button onclick="bukaModalPertanyaan()" class="bg-blue-700/50 hover:bg-blue-700/80 text-white border border-blue-500/30 font-semibold px-5 py-3 rounded-xl transition duration-300 flex items-center gap-2">
+                        <i class="fa-solid fa-circle-question"></i> Lihat Lembar Jawaban Teori
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistics Section -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <!-- Rata-rata -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex items-center justify-between relative overflow-hidden group hover:shadow-md transition-all duration-300">
+                <div class="z-10">
+                    <p class="text-slate-400 text-xs font-bold uppercase tracking-wider font-poppins">Rata-Rata Nilai</p>
+                    <h3 id="stat-rata" class="text-3xl sm:text-4xl font-extrabold text-slate-800 mt-2 font-poppins">-</h3>
+                    <p class="text-xs text-slate-500 mt-2 flex items-center">
+                        <span class="text-emerald-500 font-semibold mr-1" id="stat-rata-sub"><i class="fa-solid fa-calculator"></i> Total / Jumlah</span>
+                    </p>
+                </div>
+                <div class="h-14 w-14 bg-emerald-50 rounded-2xl flex items-center justify-center text-emerald-500 text-2xl group-hover:scale-110 transition duration-300">
+                    <i class="fa-solid fa-calculator"></i>
+                </div>
+                <div class="absolute bottom-0 left-0 right-0 h-1 bg-emerald-500 transform scale-x-0 group-hover:scale-x-100 transition duration-300"></div>
+            </div>
+
+            <!-- Nilai Tertinggi -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex items-center justify-between relative overflow-hidden group hover:shadow-md transition-all duration-300">
+                <div class="z-10">
+                    <p class="text-slate-400 text-xs font-bold uppercase tracking-wider font-poppins">Nilai Tertinggi</p>
+                    <h3 id="stat-tinggi" class="text-3xl sm:text-4xl font-extrabold text-slate-800 mt-2 font-poppins">-</h3>
+                    <p class="text-xs text-slate-500 mt-2 truncate max-w-[200px]" id="stat-tinggi-nama">Berdasarkan pencarian loop</p>
+                </div>
+                <div class="h-14 w-14 bg-indigo-50 rounded-2xl flex items-center justify-center text-indigo-500 text-2xl group-hover:scale-110 transition duration-300">
+                    <i class="fa-solid fa-trophy"></i>
+                </div>
+                <div class="absolute bottom-0 left-0 right-0 h-1 bg-indigo-500 transform scale-x-0 group-hover:scale-x-100 transition duration-300"></div>
+            </div>
+
+            <!-- Nilai Terendah -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex items-center justify-between relative overflow-hidden group hover:shadow-md transition-all duration-300">
+                <div class="z-10">
+                    <p class="text-slate-400 text-xs font-bold uppercase tracking-wider font-poppins">Nilai Terendah</p>
+                    <h3 id="stat-rendah" class="text-3xl sm:text-4xl font-extrabold text-slate-800 mt-2 font-poppins">-</h3>
+                    <p class="text-xs text-slate-500 mt-2 truncate max-w-[200px]" id="stat-rendah-nama">Berdasarkan pencarian loop</p>
+                </div>
+                <div class="h-14 w-14 bg-rose-50 rounded-2xl flex items-center justify-center text-rose-500 text-2xl group-hover:scale-110 transition duration-300">
+                    <i class="fa-solid fa-circle-down"></i>
+                </div>
+                <div class="absolute bottom-0 left-0 right-0 h-1 bg-rose-500 transform scale-x-0 group-hover:scale-x-100 transition duration-300"></div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Left Side: Table of Students (Colspan 2) -->
+            <div class="lg:col-span-2 space-y-6">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden flex flex-col">
+                    <div class="px-6 py-5 border-b border-slate-100 bg-slate-50/50 flex flex-col sm:flex-row justify-between items-center gap-4">
+                        <div>
+                            <h3 class="font-bold font-poppins text-slate-800 text-lg flex items-center gap-2">
+                                <i class="fa-solid fa-list-ol text-blue-600"></i> Tabel Data Nilai Real-time
+                            </h3>
+                            <p class="text-xs text-slate-500 mt-0.5">Array of Objects yang teralokasi secara dinamis di memori</p>
+                        </div>
+                        <div class="relative w-full sm:w-auto">
+                            <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+                                <i class="fa-solid fa-magnifying-glass text-xs"></i>
+                            </span>
+                            <input type="text" id="pencarian-siswa" oninput="filterSiswa()" placeholder="Cari nama siswa..." class="pl-9 pr-4 py-2 w-full sm:w-60 bg-white border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition duration-155">
+                        </div>
+                    </div>
+                    
+                    <!-- Table Element -->
+                    <div class="overflow-x-auto max-h-[500px]">
+                        <table class="w-full text-left border-collapse">
+                            <thead class="bg-slate-50 border-b border-slate-100 text-slate-500 text-xs uppercase font-bold sticky top-0 z-10">
+                                <tr>
+                                    <th class="px-6 py-4 text-center">ID / Absen</th>
+                                    <th class="px-6 py-4">Nama Lengkap</th>
+                                    <th class="px-6 py-4 text-center">Nilai Angka</th>
+                                    <th class="px-6 py-4 text-center">Status</th>
+                                    <th class="px-6 py-4 text-center">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabel-siswa" class="divide-y divide-slate-100 text-sm">
+                                <tr>
+                                    <td colspan="5" class="px-6 py-20 text-center text-slate-400">
+                                        <div class="flex flex-col items-center justify-center gap-3">
+                                            <span class="text-5xl animate-bounce">📊</span>
+                                            <p class="font-semibold text-slate-500 font-poppins">Belum Ada Data Nilai Ter-load</p>
+                                            <p class="text-xs text-slate-400 max-w-sm">Klik tombol "Ambil & Olah Data" di panel atas atau tambah siswa secara manual di sebelah kanan.</p>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="px-6 py-4 bg-slate-50 border-t border-slate-100 flex justify-between items-center text-xs text-slate-500">
+                        <span id="label-jumlah-data">Total data: 0 siswa</span>
+                        <span>Struktur Data: <b>Array JS</b></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Interaction Form and Quick Actions -->
+            <div class="space-y-6">
+                <!-- Tambah / Edit Siswa Manual -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
+                    <h3 class="font-bold font-poppins text-slate-800 text-lg flex items-center gap-2 mb-4">
+                        <i class="fa-solid fa-user-plus text-blue-600"></i> Manipulasi Data Manual
+                    </h3>
+                    
+                    <form id="form-siswa" onsubmit="simpanSiswaManual(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 font-poppins">ID / No Absen</label>
+                            <input type="number" id="input-id" required min="1" max="100" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition" placeholder="Contoh: 1">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 font-poppins">Nama Siswa</label>
+                            <input type="text" id="input-nama" required class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition" placeholder="Nama lengkap siswa">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 font-poppins">Nilai (0 - 100)</label>
+                            <input type="number" id="input-nilai" required min="0" max="100" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition" placeholder="Masukkan nilai tugas">
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 rounded-xl transition duration-200 shadow-sm flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-floppy-disk"></i> Simpan Data Siswa
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Info KKM Card -->
+                <div class="bg-gradient-to-br from-amber-500 to-amber-600 rounded-2xl p-6 text-white shadow-md">
+                    <h4 class="font-bold font-poppins text-lg flex items-center gap-2">
+                        <i class="fa-solid fa-circle-exclamation"></i> Kriteria Kelulusan (KKM)
+                    </h4>
+                    <p class="text-sm mt-2 text-amber-50">
+                        Batas kelulusan akademik sekolah diatur pada batas nilai <b>75</b>.
+                    </p>
+                    <ul class="mt-4 space-y-2 text-xs text-white/90">
+                        <li class="flex items-center gap-2">
+                            <span class="bg-white/20 p-1 rounded-full"><i class="fa-solid fa-check text-[10px]"></i></span> Nilai &ge; 75 : Lulus KKM (Badge Hijau)
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="bg-white/20 p-1 rounded-full"><i class="fa-solid fa-xmark text-[10px]"></i></span> Nilai &lt; 75 : Perlu Remedial (Badge Merah)
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Lembar Jawaban (Lembar Teori) -->
+    <div id="modal-pertanyaan" class="fixed inset-0 z-[100] hidden flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-3xl w-full max-h-[90vh] flex flex-col transform scale-95 opacity-0 transition-all duration-300" id="modal-container">
+            <div class="px-6 py-5 border-b border-slate-100 flex justify-between items-center bg-blue-900 text-white rounded-t-3xl">
+                <div class="flex items-center gap-2.5">
+                    <span class="text-2xl">📄</span>
+                    <div>
+                        <h3 class="font-bold font-poppins text-lg">Jawaban & Teori Analisis</h3>
+                        <p class="text-xs text-blue-200">Sesuai dengan soal pada WhatsApp Image 2026-06-14 at 20.17.46.jpeg</p>
+                    </div>
+                </div>
+                <button onclick="tutupModalPertanyaan()" class="text-white/80 hover:text-white hover:bg-white/10 p-2 rounded-xl transition">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            
+            <div class="p-6 overflow-y-auto space-y-6 text-sm text-slate-600 leading-relaxed">
+                <!-- Soal 1 -->
+                <div class="p-4 bg-slate-50 border border-slate-100 rounded-2xl">
+                    <h4 class="font-bold text-slate-800 font-poppins flex items-center gap-2">
+                        <span class="bg-blue-100 text-blue-800 text-xs font-bold h-6 w-6 rounded-full flex items-center justify-center">1</span>
+                        Struktur Data yang Paling Tepat?
+                    </h4>
+                    <p class="mt-2 text-slate-600">
+                        <b>Array</b> (atau <i>Array of Objects/Structures</i> di JavaScript) adalah pilihan paling tepat.
+                    </p>
+                    <p class="mt-1.5 text-xs text-slate-500">
+                        <b>Alasannya:</b> Karena data yang diolah memiliki tipe data homogen (serupa, yaitu nama dan nilai siswa) serta ukuran kuantitas data bernilai statis yang sudah pasti diketahui sebelumnya (30 siswa). Array mengalokasikan ruang memori secara berurutan, memberikan akses cepat seharga O(1) melalui indeks.
+                    </p>
+                </div>
+
+                <!-- Soal 2 -->
+                <div class="p-4 bg-slate-50 border border-slate-100 rounded-2xl">
+                    <h4 class="font-bold text-slate-800 font-poppins flex items-center gap-2">
+                        <span class="bg-blue-100 text-blue-800 text-xs font-bold h-6 w-6 rounded-full flex items-center justify-center">2</span>
+                        Algoritma Pseudocode Rata-Rata Nilai
+                    </h4>
+                    <pre class="bg-slate-900 text-slate-300 p-4 rounded-xl text-xs mt-2 overflow-x-auto font-mono">
+ALGORITMA HitungRataRataSiswa
+DEKLARASI:
+    total : Real
+    rata_rata : Real
+    i : Integer
+DESKRIPSI:
+    total &larr; 0
+    FOR i &larr; 0 TO 29 DO
+        total &larr; total + dataSiswa[i].nilai
+    ENDFOR
+    rata_rata &larr; total / 30
+    TULIS(rata_rata)</pre>
+                </div>
+
+                <!-- Soal 3 -->
+                <div class="p-4 bg-slate-50 border border-slate-100 rounded-2xl">
+                    <h4 class="font-bold text-slate-800 font-poppins flex items-center gap-2">
+                        <span class="bg-blue-100 text-blue-800 text-xs font-bold h-6 w-6 rounded-full flex items-center justify-center">3</span>
+                        Cara Mencari Nilai Tertinggi & Terendah dengan Perulangan
+                    </h4>
+                    <p class="mt-2 text-slate-600">
+                        Pencarian dilakukan menggunakan metode <b>Linear Scanning</b>:
+                    </p>
+                    <ol class="list-decimal pl-5 mt-2 space-y-1 text-xs text-slate-500">
+                        <li>Inisialisasikan variabel sementara <code class="bg-slate-200 px-1 rounded">nilaiMax</code> dan <code class="bg-slate-200 px-1 rounded">nilaiMin</code> dengan nilai elemen pertama array (<code class="bg-slate-100 px-1 rounded">nilai[0]</code>).</li>
+                        <li>Gunakan perulangan (<code class="bg-slate-100 px-1 rounded">for</code> loop) mulai dari indeks <code class="bg-slate-100 px-1 rounded">1</code> hingga <code class="bg-slate-100 px-1 rounded">29</code>.</li>
+                        <li>Dalam perulangan, bandingkan setiap data:
+                            <ul class="list-disc pl-5 mt-1">
+                               <li>Jika elemen saat ini &gt; <code class="bg-slate-100 px-1 rounded">nilaiMax</code>, perbarui <code class="bg-slate-100 px-1 rounded">nilaiMax</code>.</li>
+                               <li>Jika elemen saat ini &lt; <code class="bg-slate-100 px-1 rounded">nilaiMin</code>, perbarui <code class="bg-slate-100 px-1 rounded">nilaiMin</code>.</li>
+                            </ul>
+                        </li>
+                    </ol>
+                </div>
+
+                <!-- Soal 4 -->
+                <div class="p-4 bg-slate-50 border border-slate-100 rounded-2xl">
+                    <h4 class="font-bold text-slate-800 font-poppins flex items-center gap-2">
+                        <span class="bg-blue-100 text-blue-800 text-xs font-bold h-6 w-6 rounded-full flex items-center justify-center">4</span>
+                        Keunggulan Array Dibanding 30 Variabel Terpisah
+                    </h4>
+                    <p class="mt-2 text-slate-600">
+                        <b>Array jauh lebih efisien dan efektif karena:</b>
+                    </p>
+                    <ul class="list-disc pl-5 mt-2 space-y-1.5 text-xs text-slate-500">
+                        <li><b>Mendukung Perulangan:</b> Kita dapat menggunakan perulangan untuk melakukan operasi aritmatika (seperti menjumlahkan total). Jika memakai 30 variabel terpisah (<code class="bg-slate-100 px-1">n1</code>, <code class="bg-slate-100 px-1">n2</code>, ... <code class="bg-slate-100 px-1">n30</code>), kita harus menulis kode operasi panjang secara manual (<code class="bg-slate-100 px-1">n1 + n2 + ... + n30</code>).</li>
+                        <li><b>Kemudahan Pemeliharaan:</b> Jika jumlah siswa bertambah dari 30 menjadi 1000, kita hanya perlu menaikkan batas ukuran array, tanpa perlu mengubah struktur kode atau mendeklarasikan 1000 variabel baru.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="px-6 py-4 bg-slate-50 border-t border-slate-100 flex justify-end rounded-b-3xl">
+                <button onclick="tutupModalPertanyaan()" class="bg-blue-900 hover:bg-blue-800 text-white font-bold px-6 py-2.5 rounded-xl transition">
+                    Mengerti & Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="fixed bottom-5 right-5 z-[200] transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 text-sm">
+        <span id="toast-icon" class="text-emerald-400"><i class="fa-solid fa-circle-check"></i></span>
+        <span id="toast-message">Data berhasil diproses!</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 text-center py-6 border-t border-slate-800 text-xs">
+        <p class="font-poppins">&copy; 2026 SMA Negeri Digital. Dibuat untuk pemenuhan tugas Informatika & Struktur Data.</p>
+    </footer>
+
+    <!-- LOGIKA JAVASCRIPT & ALGORITMA UTAMA -->
+    <script>
+        // Array Data Utama untuk 30 Siswa
+        let dataSiswa = [];
+
+        // Sampel nama Indonesia realistis untuk generate otomatis
+        const daftarNamaAcak = [
+            "Aditya Pratama", "Budi Santoso", "Citra Lestari", "Dewi Sartika", "Eko Prasetyo",
+            "Fajar Nugroho", "Gita Ayu", "Hendra Wijaya", "Indah Permata", "Joko Susilo",
+            "Kartika Sari", "Lukman Hakim", "Megawati Putri", "Naufal Haris", "Oki Setiawan",
+            "Putri Rahayu", "Qori Ramadhan", "Rian Hidayat", "Siti Aminah", "Taufik Hidayat",
+            "Umar Syarif", "Vina Panduwinata", "Wahyu Hidayat", "Xena Clarissa", "Yusuf Al-Farabi",
+            "Zainal Abidin", "Andi Wijaya", "Bella Safira", "Chandra Kirana", "Dian Sastrowardoyo"
+        ];
+
+        // Jalankan inisialisasi awal saat web dibuka
+        window.onload = function() {
+            // Langsung panggil untuk memanjakan visual pertama
+            generateDataSiswa();
+        };
+
+        // Fungsi generate otomatis 30 Siswa sesuai soal gambar
+        function generateDataSiswa() {
+            dataSiswa = [];
+            for (let i = 1; i <= 30; i++) {
+                // Rentang nilai akademis standar 50 - 100
+                const nilaiAcak = Math.floor(Math.random() * 51) + 50; 
+                dataSiswa.push({
+                    id: i,
+                    nama: daftarNamaAcak[i - 1] || `Siswa Kelas ${i}`,
+                    nilai: nilaiAcak
+                });
+            }
+            
+            hitungDanRenderSemua();
+            showToast("Berhasil membuat & memproses data 30 siswa!");
+        }
+
+        // Menghitung Rata-rata (Soal 2), Tertinggi (Soal 3) dan Terendah (Soal 3)
+        function hitungDanRenderSemua() {
+            if (dataSiswa.length === 0) {
+                document.getElementById('stat-rata').innerText = "-";
+                document.getElementById('stat-tinggi').innerText = "-";
+                document.getElementById('stat-tinggi-nama').innerText = "Data kosong";
+                document.getElementById('stat-rendah').innerText = "-";
+                document.getElementById('stat-rendah-nama').innerText = "Data kosong";
+                renderTabelSiswa(dataSiswa);
+                return;
+            }
+
+            // ALGORITMA 1: Menghitung rata-rata
+            let totalNilai = 0;
+            for (let i = 0; i < dataSiswa.length; i++) {
+                totalNilai += dataSiswa[i].nilai;
+            }
+            const rataRata = totalNilai / dataSiswa.length;
+
+            // ALGORITMA 2: Mencari nilai Tertinggi dan Terendah (Linear scanning)
+            let indexTertinggi = 0;
+            let indexTerendah = 0;
+
+            for (let i = 1; i < dataSiswa.length; i++) {
+                // Tertinggi
+                if (dataSiswa[i].nilai > dataSiswa[indexTertinggi].nilai) {
+                    indexTertinggi = i;
+                }
+                // Terendah
+                if (dataSiswa[i].nilai < dataSiswa[indexTerendah].nilai) {
+                    indexTerendah = i;
+                }
+            }
+
+            // Memperbarui UI Statistik
+            document.getElementById('stat-rata').innerText = rataRata.toFixed(1);
+            
+            document.getElementById('stat-tinggi').innerText = dataSiswa[indexTertinggi].nilai;
+            document.getElementById('stat-tinggi-nama').innerText = `Peraih: ${dataSiswa[indexTertinggi].nama}`;
+            
+            document.getElementById('stat-rendah').innerText = dataSiswa[indexTerendah].nilai;
+            document.getElementById('stat-rendah-nama').innerText = `Peraih: ${dataSiswa[indexTerendah].nama}`;
+
+            renderTabelSiswa(dataSiswa);
+        }
+
+        // Fungsi rendering array ke bentuk baris tabel HTML
+        function renderTabelSiswa(listData) {
+            const tbody = document.getElementById('tabel-siswa');
+            const labelJumlah = document.getElementById('label-jumlah-data');
+            
+            tbody.innerHTML = '';
+            labelJumlah.innerText = `Total data: ${listData.length} siswa`;
+
+            if (listData.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="px-6 py-12 text-center text-slate-400 italic">
+                            Tidak ada siswa yang cocok dengan filter pencarian.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            listData.forEach(siswa => {
+                // Penanda KKM (nilai batas 75)
+                const isLulus = siswa.nilai >= 75;
+                const badgeClass = isLulus ? 'bg-emerald-100 text-emerald-800 border border-emerald-200' : 'bg-rose-100 text-rose-800 border border-rose-200';
+                const statusText = isLulus ? 'Lulus KKM' : 'Remedial';
+
+                const row = `
+                    <tr class="hover:bg-slate-50/80 transition duration-150">
+                        <td class="px-6 py-3.5 text-center font-bold font-poppins text-slate-500">${siswa.id}</td>
+                        <td class="px-6 py-3.5">
+                            <div class="font-semibold text-slate-800">${siswa.nama}</div>
+                        </td>
+                        <td class="px-6 py-3.5 text-center font-extrabold text-blue-600 font-poppins text-base">${siswa.nilai}</td>
+                        <td class="px-6 py-3.5 text-center">
+                            <span class="px-3 py-1 text-xs font-bold rounded-full inline-flex items-center gap-1.5 ${badgeClass}">
+                                <span class="h-1.5 w-1.5 rounded-full ${isLulus ? 'bg-emerald-500' : 'bg-rose-500'}"></span>
+                                ${statusText}
+                            </span>
+                        </td>
+                        <td class="px-6 py-3.5 text-center">
+                            <button onclick="hapusSiswa(${siswa.id})" class="text-rose-500 hover:text-rose-700 p-2 rounded-lg hover:bg-rose-50 transition" title="Hapus Siswa">
+                                <i class="fa-regular fa-trash-can"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+        }
+
+        // Fungsi menambah atau meng-edit siswa lewat Form
+        function simpanSiswaManual(event) {
+            event.preventDefault();
+            
+            const id = parseInt(document.getElementById('input-id').value);
+            const nama = document.getElementById('input-nama').value.trim();
+            const nilai = parseInt(document.getElementById('input-nilai').value);
+
+            // Cek duplikasi ID di dalam array
+            const indexSama = dataSiswa.findIndex(s => s.id === id);
+
+            if (indexSama !== -1) {
+                // Jika ID sudah ada, edit datanya
+                dataSiswa[indexSama].nama = nama;
+                dataSiswa[indexSama].nilai = nilai;
+                showToast(`Data siswa absen ke-${id} berhasil diperbarui!`, "info");
+            } else {
+                // Jika ID baru, tambahkan ke array
+                dataSiswa.push({ id, nama, nilai });
+                // Urutkan array berdasarkan ID agar selalu rapi
+                dataSiswa.sort((a, b) => a.id - b.id);
+                showToast("Siswa baru berhasil ditambahkan!");
+            }
+
+            hitungDanRenderSemua();
+            document.getElementById('form-siswa').reset();
+        }
+
+        // Fungsi menghapus baris siswa dari array
+        function hapusSiswa(id) {
+            dataSiswa = dataSiswa.filter(s => s.id !== id);
+            hitungDanRenderSemua();
+            showToast(`Data siswa absen ke-${id} berhasil dihapus!`, "warning");
+        }
+
+        // Fungsi pencarian/filter di tabel
+        function filterSiswa() {
+            const keyword = document.getElementById('pencarian-siswa').value.toLowerCase();
+            const hasilFilter = dataSiswa.filter(siswa => 
+                siswa.nama.toLowerCase().includes(keyword) || siswa.id.toString() === keyword
+            );
+            renderTabelSiswa(hasilFilter);
+        }
+
+        // Kontrol Overlay Modal Pertanyaan (Edu-Box)
+        function bukaModalPertanyaan() {
+            const modal = document.getElementById('modal-pertanyaan');
+            const container = document.getElementById('modal-container');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                container.classList.remove('scale-95', 'opacity-0');
+                container.classList.add('scale-100', 'opacity-100');
+            }, 50);
+        }
+
+        function tutupModalPertanyaan() {
+            const modal = document.getElementById('modal-pertanyaan');
+            const container = document.getElementById('modal-container');
+            container.classList.remove('scale-100', 'opacity-100');
+            container.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        // Sistem Notification Toast Kustom (Aman dari pembatasan alert browser)
+        function showToast(message, type = "success") {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            const toastIcon = document.getElementById('toast-icon');
+
+            toastMsg.innerText = message;
+            
+            if (type === "success") {
+                toastIcon.innerHTML = `<i class="fa-solid fa-circle-check"></i>`;
+                toastIcon.className = "text-emerald-400";
+            } else if (type === "warning") {
+                toastIcon.innerHTML = `<i class="fa-solid fa-circle-exclamation"></i>`;
+                toastIcon.className = "text-rose-400";
+            } else {
+                toastIcon.innerHTML = `<i class="fa-solid fa-circle-info"></i>`;
+                toastIcon.className = "text-blue-400";
+            }
+
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
